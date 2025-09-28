@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      /* Custom styles for input validation */
+      .input-error {
+        border-color: #ef4444; /* red-500 */
+      }
+      .input-success {
+        border-color: #22c55e; /* green-500 */
+      }
+      .error-message {
+        color: #ef4444; /* red-500 */
+        font-size: 0.875rem; /* text-sm */
+      }
+      .strength-bar {
+        transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-2xl p-8 space-y-8 bg-white rounded-2xl shadow-lg">
+      <h1 class="text-3xl font-bold text-center text-gray-900">Create Your Account</h1>
+
+      <!-- Form-level error message container -->
+      <div
+        id="form-error-summary"
+        class="hidden p-4 bg-red-100 border-l-4 border-red-500 rounded-md"
+      >
+        <p class="text-red-700 font-medium">
+          Please correct the errors below before submitting.
+        </p>
+      </div>
+
+      <!-- Success Message Container -->
+      <div
+        id="success-message"
+        class="hidden p-4 bg-green-100 border-l-4 border-green-500 rounded-md"
+      >
+        <p class="text-green-700 font-bold text-lg">✅ Registration Successful!</p>
+        <p class="text-green-600">Thank you for creating an account. Welcome aboard!</p>
+      </div>
+
+      <form id="registration-form" class="space-y-6" novalidate>
+        <!-- Username -->
+        <div>
+          <label for="username" class="text-sm font-medium text-gray-700">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            minlength="5"
+            class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            placeholder="e.g., john_doe"
+          />
+          <p id="username-error" class="error-message mt-1"></p>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="text-sm font-medium text-gray-700"
+            >Email Address</label
+          >
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            placeholder="you@example.com"
+          />
+          <p id="email-error" class="error-message mt-1"></p>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="text-sm font-medium text-gray-700">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,}"
+            class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          />
+          <!-- Password Strength Meter -->
+          <div class="mt-2 w-full bg-gray-200 rounded-full h-2.5">
+            <div
+              id="strength-bar"
+              class="bg-red-600 h-2.5 rounded-full"
+              style="width: 0%"
+            ></div>
+          </div>
+          <p id="password-strength-text" class="text-xs mt-1 text-gray-500"></p>
+          <p id="password-error" class="error-message mt-1"></p>
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+          <label for="confirm-password" class="text-sm font-medium text-gray-700"
+            >Confirm Password</label
+          >
+          <input
+            type="password"
+            id="confirm-password"
+            name="confirm-password"
+            required
+            class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          />
+          <p id="confirm-password-error" class="error-message mt-1"></p>
+        </div>
+
+        <!-- Phone Number -->
+        <div>
+          <label for="phone" class="text-sm font-medium text-gray-700"
+            >Phone Number</label
+          >
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            required
+            pattern="\d{10}"
+            class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            placeholder="1234567890"
+          />
+          <p id="phone-error" class="error-message mt-1"></p>
+        </div>
+
+        <!-- Date of Birth -->
+        <div>
+          <label for="dob" class="text-sm font-medium text-gray-700">Date of Birth</label>
+          <input
+            type="date"
+            id="dob"
+            name="dob"
+            required
+            class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          />
+          <p id="dob-error" class="error-message mt-1"></p>
+        </div>
+
+        <!-- Submit Button -->
+        <div>
+          <button
+            type="submit"
+            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-transform transform hover:scale-105"
+          >
+            Register
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("registration-form");
+        const successMessage = document.getElementById("success-message");
+
+        // Input fields
+        const username = document.getElementById("username");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirm-password");
+        const phone = document.getElementById("phone");
+        const dob = document.getElementById("dob");
+
+        // Error message elements
+        const usernameError = document.getElementById("username-error");
+        const emailError = document.getElementById("email-error");
+        const passwordError = document.getElementById("password-error");
+        const confirmPasswordError = document.getElementById("confirm-password-error");
+        const phoneError = document.getElementById("phone-error");
+        const dobError = document.getElementById("dob-error");
+        const formErrorSummary = document.getElementById("form-error-summary");
+
+        // Password strength elements
+        const strengthBar = document.getElementById("strength-bar");
+        const strengthText = document.getElementById("password-strength-text");
+
+        // --- UTILITY FUNCTIONS ---
+
+        /**
+         * Displays an error message for a given field and updates its style.
+         * @param {HTMLInputElement} field - The input element.
+         * @param {HTMLElement} errorElement - The element to display the error message in.
+         * @param {string} message - The error message.
+         */
+        const showError = (field, errorElement, message) => {
+          field.classList.add("input-error");
+          field.classList.remove("input-success");
+          errorElement.textContent = message;
+        };
+
+        /**
+         * Clears the error message for a given field and updates its style.
+         * @param {HTMLInputElement} field - The input element.
+         * @param {HTMLElement} errorElement - The element displaying the error message.
+         */
+        const clearError = (field, errorElement) => {
+          field.classList.remove("input-error");
+          if (field.value) {
+            field.classList.add("input-success");
+          }
+          errorElement.textContent = "";
+        };
+
+        // --- VALIDATION LOGIC ---
+
+        const validateUsername = () => {
+          if (username.validity.valueMissing) {
+            showError(username, usernameError, "Username is required.");
+            return false;
+          }
+          if (username.validity.tooShort) {
+            showError(
+              username,
+              usernameError,
+              `Username must be at least ${username.minLength} characters long.`
+            );
+            return false;
+          }
+          clearError(username, usernameError);
+          return true;
+        };
+
+        const validateEmail = () => {
+          if (email.validity.valueMissing) {
+            showError(email, emailError, "Email is required.");
+            return false;
+          }
+          if (email.validity.typeMismatch) {
+            showError(email, emailError, "Please enter a valid email address.");
+            return false;
+          }
+          clearError(email, emailError);
+          return true;
+        };
+
+        const validatePassword = () => {
+          const value = password.value;
+          if (password.validity.valueMissing) {
+            showError(password, passwordError, "Password is required.");
+            return false;
+          }
+          if (value.length < 8) {
+            showError(
+              password,
+              passwordError,
+              "Password must be at least 8 characters long."
+            );
+            return false;
+          }
+          if (!/(?=.*[a-z])/.test(value)) {
+            showError(
+              password,
+              passwordError,
+              "Password must contain at least one lowercase letter."
+            );
+            return false;
+          }
+          if (!/(?=.*[A-Z])/.test(value)) {
+            showError(
+              password,
+              passwordError,
+              "Password must contain at least one uppercase letter."
+            );
+            return false;
+          }
+          if (!/(?=.*\d)/.test(value)) {
+            showError(
+              password,
+              passwordError,
+              "Password must contain at least one number."
+            );
+            return false;
+          }
+          if (!/(?=.*[!@#$%^&*])/.test(value)) {
+            showError(
+              password,
+              passwordError,
+              "Password must contain at least one special character (!@#$%^&*)."
+            );
+            return false;
+          }
+          clearError(password, passwordError);
+          return true;
+        };
+
+        const updatePasswordStrength = () => {
+          const value = password.value;
+          let strength = 0;
+          if (value.length >= 8) strength++;
+          if (value.match(/[a-z]/)) strength++;
+          if (value.match(/[A-Z]/)) strength++;
+          if (value.match(/[0-9]/)) strength++;
+          if (value.match(/[^a-zA-Z0-9]/)) strength++;
+
+          const strengthLevels = {
+            0: { width: "0%", color: "bg-gray-200", text: "" },
+            1: { width: "20%", color: "bg-red-500", text: "Very Weak" },
+            2: { width: "40%", color: "bg-orange-500", text: "Weak" },
+            3: { width: "60%", color: "bg-yellow-500", text: "Moderate" },
+            4: { width: "80%", color: "bg-blue-500", text: "Strong" },
+            5: { width: "100%", color: "bg-green-500", text: "Very Strong" },
+          };
+
+          const { width, color, text } = strengthLevels[strength];
+          strengthBar.style.width = width;
+          strengthBar.className = `h-2.5 rounded-full ${color}`;
+          strengthText.textContent = text;
+        };
+
+        const validateConfirmPassword = () => {
+          if (confirmPassword.validity.valueMissing) {
+            showError(
+              confirmPassword,
+              confirmPasswordError,
+              "Please confirm your password."
+            );
+            return false;
+          }
+          if (confirmPassword.value !== password.value) {
+            showError(confirmPassword, confirmPasswordError, "Passwords do not match.");
+            return false;
+          }
+          clearError(confirmPassword, confirmPasswordError);
+          return true;
+        };
+
+        const validatePhone = () => {
+          if (phone.validity.valueMissing) {
+            showError(phone, phoneError, "Phone number is required.");
+            return false;
+          }
+          if (phone.validity.patternMismatch) {
+            showError(phone, phoneError, "Please enter a valid 10-digit phone number.");
+            return false;
+          }
+          clearError(phone, phoneError);
+          return true;
+        };
+
+        const validateDOB = () => {
+          if (dob.validity.valueMissing) {
+            showError(dob, dobError, "Date of birth is required.");
+            return false;
+          }
+          const birthDate = new Date(dob.value);
+          const today = new Date();
+          let age = today.getFullYear() - birthDate.getFullYear();
+          const m = today.getMonth() - birthDate.getMonth();
+          if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+          }
+          if (age < 18) {
+            showError(dob, dobError, "You must be at least 18 years old to register.");
+            return false;
+          }
+          clearError(dob, dobError);
+          return true;
+        };
+
+        // --- EVENT LISTENERS ---
+
+        // Real-time validation on input
+        username.addEventListener("input", validateUsername);
+        email.addEventListener("input", validateEmail);
+        password.addEventListener("input", () => {
+          validatePassword();
+          updatePasswordStrength();
+          validateConfirmPassword(); // Re-validate confirm password when password changes
+        });
+        confirmPassword.addEventListener("input", validateConfirmPassword);
+        phone.addEventListener("input", validatePhone);
+        dob.addEventListener("input", validateDOB);
+
+        // Form submission handler
+        form.addEventListener("submit", (event) => {
+          event.preventDefault(); // Prevent default submission
+
+          // Run all validations
+          const isUsernameValid = validateUsername();
+          const isEmailValid = validateEmail();
+          const isPasswordValid = validatePassword();
+          const isConfirmPasswordValid = validateConfirmPassword();
+          const isPhoneValid = validatePhone();
+          const isDobValid = validateDOB();
+
+          // Check if the entire form is valid
+          const isFormValid =
+            isUsernameValid &&
+            isEmailValid &&
+            isPasswordValid &&
+            isConfirmPasswordValid &&
+            isPhoneValid &&
+            isDobValid;
+
+          if (isFormValid) {
+            console.log("Form is valid. Submitting data...");
+            // Hide the form and show the success message
+            form.classList.add("hidden");
+            formErrorSummary.classList.add("hidden");
+            successMessage.classList.remove("hidden");
+
+            // In a real application, you would send the data to a server here.
+            // For example:
+            // const formData = new FormData(form);
+            // fetch('/register', { method: 'POST', body: formData });
+          } else {
+            console.log("Form is invalid. Please correct the errors.");
+            formErrorSummary.classList.remove("hidden");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
